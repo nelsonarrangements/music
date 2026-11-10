@@ -50,6 +50,7 @@ export default defineConfig({
         handsFeetSpaceBetweenNotes: resolve(__dirname, 'hands-feet-space-between-notes.html'),
         pistonlink:          resolve(__dirname, 'pistonlink.html'),
         pistonlinkPrivacy:   resolve(__dirname, 'pistonlink-privacy.html'),
+        pistonlinkGuide:     resolve(__dirname, 'pistonlink-guide.html'),
         contact:             resolve(__dirname, 'contact.html'),
         privacy:             resolve(__dirname, 'privacy.html'),
       }

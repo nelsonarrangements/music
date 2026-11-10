@@ -1,11 +1,4 @@
 {
-  "redirects": [
-    {
-      "source": "/pistonlink-guide.html",
-      "destination": "https://pistonlink.nelsonarrangements.com/guide.html",
-      "permanent": true
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",
