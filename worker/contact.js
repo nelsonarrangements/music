@@ -151,7 +151,6 @@ function json(body, status, headers) {
 
 const MAX_CAPTURE_BYTES = 5 * 1024 * 1024;
 // Must list every maker the apps' Catalog wizard offers (OrganManufacturer), or that capture is rejected.
-const MANUFACTURERS = ['Rodgers', 'Allen', 'Johannus', 'Viscount'];
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 async function handleOrganCapture(request, env) {
@@ -187,7 +186,7 @@ async function handleOrganCapture(request, env) {
     return json({ error: 'Invalid capture.' }, 400, {});
   }
 
-  if (capture?.schemaVersion !== 1 || !MANUFACTURERS.includes(capture.manufacturer) || !Array.isArray(capture.stops)) {
+  if (capture?.schemaVersion !== 1 || typeof capture.manufacturer !== 'string' || !Array.isArray(capture.stops)) {
     return json({ error: 'Invalid capture.' }, 400, {});
   }
   if (capture.stops.length > 400) {
@@ -201,7 +200,9 @@ async function handleOrganCapture(request, env) {
     return json({ error: 'A valid email is required.' }, 400, {});
   }
   const model = str(capture.model) || '(model unknown)';
-  const title = `${capture.manufacturer} ${model}`;
+  // "Other" captures carry whatever brand the user typed, so any short string is accepted.
+  const maker = str(capture.manufacturer, 60).replace(/[\u0000-\u001f\u007f]/g, ' ') || '(manufacturer unknown)';
+  const title = `${maker} ${model}`;
   const captured = capture.stops.filter((s) => Array.isArray(s.onMessages) && s.onMessages.length > 0);
   const skipped = capture.stops.filter((s) => s.skipped);
   const checkLabels = { allOn: 'All stops came on', someOn: 'Some stops did not come on', noneOn: 'No stops came on' };
