@@ -224,7 +224,8 @@ footer .mini{display:block;color:var(--gold);letter-spacing:8px;margin-bottom:10
 <script>
 document.addEventListener('click',function(e){var b=e.target.closest('.about');if(!b)return;var p=document.getElementById(b.getAttribute('aria-controls')),o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);p.hidden=o});
 (function(){var el=document.getElementById('snow'),h='';
-for(var i=0;i<80;i++){var r=Math.random,sz=7+r()*11;
+var m=innerWidth<600,n=m?36:80;
+for(var i=0;i<n;i++){var r=Math.random,sz=m?5+r()*7:7+r()*11;
 h+='<span style="--x:'+(r()*100).toFixed(1)+'%;--s:'+sz.toFixed(1)+'px;--o:'+(0.3+sz/18*0.5).toFixed(2)+';--d:'+(7+r()*9).toFixed(1)+'s;--delay:-'+(r()*16).toFixed(1)+'s;--sway:'+((r()-.5)*40).toFixed(0)+'px">\u2744</span>'}
 el.innerHTML=h})();
 function setReads(o){document.querySelectorAll('details.read').forEach(function(d){if(o){d.dataset.was=d.open;d.open=true}else if(d.dataset.was!==undefined){d.open=d.dataset.was==='true'}})}
