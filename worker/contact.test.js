@@ -52,6 +52,12 @@ test('listed manufacturer is emailed to contact@ and thanked', async () => {
   assert.match(sent[0].payload.subject, /Organ Capture: Rodgers Trillium 750/);
 });
 
+test('Ahlborn (a listed brand in the apps) is accepted', async () => {
+  const { response, sent } = await submit(capture({ manufacturer: 'Ahlborn', model: 'SL300' }));
+  assert.equal(response.status, 200);
+  assert.match(sent[0].payload.subject, /Organ Capture: Ahlborn SL300/);
+});
+
 test('"Other" manufacturer typed by the user (Content D2600) is accepted', async () => {
   const { response, sent } = await submit(capture({ manufacturer: 'Content', model: 'D2600' }));
   assert.equal(response.status, 200);

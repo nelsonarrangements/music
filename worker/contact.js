@@ -150,7 +150,7 @@ function json(body, status, headers) {
 // ---------------------------------------------------------------------------
 
 const MAX_CAPTURE_BYTES = 5 * 1024 * 1024;
-// Must list every maker the apps' Catalog wizard offers (OrganManufacturer), or that capture is rejected.
+// No brand allowlist: any short manufacturer string is accepted, so a new brand in the apps' Catalog wizard needs no change here.
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 async function handleOrganCapture(request, env) {
