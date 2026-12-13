@@ -21,6 +21,7 @@
   --bg:#f7f0df;--card:#fffdf6;--ink:#2a2a24;--muted:#6f6c5d;
   --green:#1d4a37;--green-deep:#12301f;--red:#9e2328;--gold:#b88a2e;--gold-soft:#e8c36a;
   --line:#e9dfc6;--read:#f6edd6;--shadow:0 1px 2px rgba(40,30,10,.06),0 8px 24px rgba(40,30,10,.06);
+  --ease:cubic-bezier(.4,0,.2,1);
   --serif:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
 }
@@ -58,6 +59,7 @@ header .where{position:relative;font-size:14px;line-height:1.45;color:#e4dbbf;ma
 .wrap{max-width:580px;margin:0 auto;padding:6px 16px 56px}
 .sec{margin-top:34px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.sec+.sec::before{content:"";display:block;height:1px;width:64%;margin:0 auto 30px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.75}
 .sec-head{text-align:center;margin:0 0 14px}
 .sec-head .pip{display:block;width:16px;height:16px;margin:0 auto 6px;color:var(--gold)}
 .sec-head h2{margin:0;font-size:32px;line-height:1.1;color:var(--green);font-weight:700;letter-spacing:.3px}
@@ -74,14 +76,18 @@ header .where{position:relative;font-size:14px;line-height:1.45;color:#e4dbbf;ma
 .item .who b{font-weight:700;color:var(--red);letter-spacing:.3px}
 
 .item .tx{flex:1;min-width:0}
-.about{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;font:700 12px var(--sans);letter-spacing:1.2px;text-transform:uppercase;
-  color:var(--gold);background:transparent;border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.about{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 14px;font:700 12.5px var(--sans);letter-spacing:1.2px;text-transform:uppercase;
+  color:#8a6414;background:rgba(184,138,46,.1);border:1px solid var(--gold);border-radius:999px;cursor:pointer}
 .about::after{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-1px,-1px);transition:transform .2s}
 .about[aria-expanded=true]{background:var(--gold);border-color:var(--gold);color:#fff}
 .about[aria-expanded=true]::after{transform:rotate(225deg) translate(-1px,-1px)}
 .about:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.blurb{background:var(--read);border-top:1px solid var(--line);padding:14px 18px 16px;font-family:var(--serif);font-size:19.5px;line-height:1.45;font-style:italic}
+.blurb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease);background:var(--read);font-family:var(--serif);font-size:19.5px;line-height:1.45;font-style:italic}
+.blurb.open{grid-template-rows:1fr}
 .blurb[hidden]{display:none}
+.blurb .bi{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s .4s}
+.blurb.open .bi{visibility:visible;transition-delay:0s}
+.blurb .bp{border-top:1px solid var(--line);padding:14px 18px 16px}
 
 /* ---------- Readings ---------- */
 details.read{background:var(--read);border-top:1px solid var(--line)}
@@ -89,8 +95,10 @@ details.read:first-child{border-top:0}
 details.read summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
   padding:14px 16px;font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--red);font-weight:700}
 details.read summary::-webkit-details-marker{display:none}
-details.read summary::after{content:"–";font-size:18px;line-height:1;letter-spacing:0;color:var(--gold)}
-details.read:not([open]) summary::after{content:"+"}
+details.read summary::after{content:"";flex:none;width:26px;height:26px;border:1px solid var(--gold);border-radius:50%;background-color:rgba(184,138,46,.1);
+  background-image:linear-gradient(#8a6414,#8a6414),linear-gradient(#8a6414,#8a6414);background-repeat:no-repeat;background-position:center;
+  background-size:10px 1.6px,1.6px 0;transition:background-size .35s var(--ease)}
+details.read:not([open]) summary::after,details.read.shut summary::after{background-size:10px 1.6px,1.6px 10px}
 details.read p{margin:0;padding:0 18px 18px;font-family:var(--serif);font-size:20.5px;line-height:1.5;font-style:italic}
 details.read sup{font-family:var(--sans);font-style:normal;font-size:10px;color:var(--gold);font-weight:700;margin-right:2px}
 
@@ -120,7 +128,7 @@ footer .mini{display:block;color:var(--gold);letter-spacing:8px;margin-bottom:10
   .item.perf .num{background:#fff;color:var(--red)}
   .sec{margin-top:14px}
   details.read p{font-size:14px}
-  .about,.blurb{display:none!important}
+  .about,.blurb,.sec+.sec::before{display:none!important}
   }
 </style>
 </head>
@@ -157,7 +165,8 @@ footer .mini{display:block;color:var(--gold);letter-spacing:8px;margin-bottom:10
     <div class="card">
       <details class="read"><summary><span>Reading · Isaiah 9:2, 6</span></summary>
         <p><sup>2</sup>The people that walked in darkness have seen a great light: they that dwell in the land of the shadow of death, upon them hath the light shined. <sup>6</sup>For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace.</p></details>
-      <div class="item perf"><div class="num">♪</div><div class="tx"><div class="t">O Come, O Come Emmanuel</div><div class="who">Branch Presidency</div></div></div>
+      <div class="item perf"><div class="num">♪</div><div class="tx"><div class="t">O Come, O Come Emmanuel</div><div class="who">Branch Presidency</div></div><button class="about" type="button" aria-expanded="false" aria-controls="b9">About</button></div>
+      <div class="blurb" id="b9" hidden>The verses grow out of the “O Antiphons,” ancient chants sung in the days before Christmas, each greeting Christ by a title such as Wisdom, Lord, and Emmanuel. The Latin hymn was published in 1710, and the English translation came from John Mason Neale in the 1850s. “Emmanuel” means “God with us.”</div>
     </div>
   </div>
 
@@ -168,7 +177,8 @@ footer .mini{display:block;color:var(--gold);letter-spacing:8px;margin-bottom:10
         <p><sup>1</sup>And it came to pass in those days, that there went out a decree from Caesar Augustus, that all the world should be taxed. <sup>2</sup>(And this taxing was first made when Cyrenius was governor of Syria.) <sup>3</sup>And all went to be taxed, every one into his own city. <sup>4</sup>And Joseph also went up from Galilee, out of the city of Nazareth, into Judaea, unto the city of David, which is called Bethlehem; (because he was of the house and lineage of David:) <sup>5</sup>To be taxed with Mary his espoused wife, being great with child. <sup>6</sup>And so it was, that, while they were there, the days were accomplished that she should be delivered. <sup>7</sup>And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn.</p></details>
       <div class="item"><div class="num">204</div><div class="tx"><div class="t">Silent Night</div><div class="who">Congregation</div></div><button class="about" type="button" aria-expanded="false" aria-controls="b2">About</button></div>
       <div class="blurb" id="b2" hidden>Joseph Mohr, a young priest in Austria, wrote the words in 1816, a cold, hard year of failed crops and hunger across Europe. Two years later, Franz Gruber set them to a gentle melody for Christmas Eve. Out of a hard season came a carol of quiet peace, centered on a sleeping Christ child.</div>
-      <div class="item perf"><div class="num">♪</div><div class="tx"><div class="t">Were You There on That Christmas Night</div><div class="who">Choir</div></div></div>
+      <div class="item perf"><div class="num">♪</div><div class="tx"><div class="t">Were You There on That Christmas Night</div><div class="who">Choir</div></div><button class="about" type="button" aria-expanded="false" aria-controls="b10">About</button></div>
+      <div class="blurb" id="b10" hidden>Natalie Sleeth, an American church musician, wrote both the words and the music, and it was published in 1976. Its question, asked again and again, invites us to picture ourselves in Bethlehem that night.</div>
       <div class="item"><div class="num">206</div><div class="tx"><div class="t">Away in a Manger</div><div class="who">Congregation</div></div><button class="about" type="button" aria-expanded="false" aria-controls="b3">About</button></div>
       <div class="blurb" id="b3" hidden>This simple lullaby was long credited to Martin Luther, but its author is unknown. It first appeared in print in Philadelphia in the 1880s, in a Lutheran Sunday-school book, so this “German” carol is actually American. Its closing verse turns into a child's simple prayer to the Lord Jesus.</div>
     </div>
@@ -180,10 +190,11 @@ footer .mini{display:block;color:var(--gold);letter-spacing:8px;margin-bottom:10
       <details class="read"><summary><span>Reading · Luke 2:8–14</span></summary>
         <p><sup>8</sup>And there were in the same country shepherds abiding in the field, keeping watch over their flock by night. <sup>9</sup>And, lo, the angel of the Lord came upon them, and the glory of the Lord shone round about them: and they were sore afraid. <sup>10</sup>And the angel said unto them, Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people. <sup>11</sup>For unto you is born this day in the city of David a Saviour, which is Christ the Lord. <sup>12</sup>And this shall be a sign unto you; Ye shall find the babe wrapped in swaddling clothes, lying in a manger. <sup>13</sup>And suddenly there was with the angel a multitude of the heavenly host praising God, and saying, <sup>14</sup>Glory to God in the highest, and on earth peace, good will toward men.</p></details>
       <div class="item"><div class="num">203</div><div class="tx"><div class="t">Angels We Have Heard on High</div><div class="who">Congregation</div></div><button class="about" type="button" aria-expanded="false" aria-controls="b4">About</button></div>
-      <div class="blurb" id="b4" hidden>A traditional French carol, <i>Les anges dans nos campagnes</i> (“The angels in our countryside”), translated into English in the 1800s. Its famous “Glo-o-o-o-ria” refrain stretches a single syllable across about sixteen notes, as if the angels' song could hardly be contained. It echoes the heavenly host of Luke 2:13–14.</div>
+      <div class="blurb" id="b4" hidden>A traditional French carol, <i>Les anges dans nos campagnes</i> (“The angels in our countryside”), translated into English in the 1800s. Its famous “Glo-o-o-o-ria” refrain stretches a single syllable across a long, winding run of notes, as if the angels' song could hardly be contained. It echoes the heavenly host of Luke 2:13–14.</div>
       <details class="read"><summary><span>Reading · Luke 2:15–20</span></summary>
         <p><sup>15</sup>And it came to pass, as the angels were gone away from them into heaven, the shepherds said one to another, Let us now go even unto Bethlehem, and see this thing which is come to pass, which the Lord hath made known unto us. <sup>16</sup>And they came with haste, and found Mary, and Joseph, and the babe lying in a manger. <sup>17</sup>And when they had seen it, they made known abroad the saying which was told them concerning this child. <sup>18</sup>And all they that heard it wondered at those things which were told them by the shepherds. <sup>19</sup>But Mary kept all these things, and pondered them in her heart. <sup>20</sup>And the shepherds returned, glorifying and praising God for all the things that they had heard and seen, as it was told unto them.</p></details>
-      <div class="item perf"><div class="num">♪</div><div class="tx"><div class="t">The First Noel</div><div class="who">Patrick Beal, piano</div></div></div>
+      <div class="item perf"><div class="num">♪</div><div class="tx"><div class="t">The First Noel</div><div class="who">Patrick Beal, piano</div></div><button class="about" type="button" aria-expanded="false" aria-controls="b11">About</button></div>
+      <div class="blurb" id="b11" hidden>This is a traditional English carol, printed in collections in the 1820s and 1830s. “Noel” comes from the French word for Christmas. The verses follow the shepherds and the star, and the refrain declares, “Born is the King of Israel.”</div>
     </div>
   </div>
 
@@ -191,11 +202,11 @@ footer .mini{display:block;color:var(--gold);letter-spacing:8px;margin-bottom:10
     <div class="sec-head"><svg class="pip" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><h2>The Star and the Wise Men</h2></div>
     <div class="card">
       <details class="read"><summary><span>Reading · Matthew 2:1–2, 9–11</span></summary>
-        <p><sup>1</sup>Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, there came wise men from the east to Jerusalem, <sup>2</sup>Saying, Where is he that is born King of the Jews? for we have seen his star in the east, and are come to worship him. <sup>9</sup>When they had heard the king, they departed; and, lo, the star, which they saw in the east, went before them, till it came and stood over where the young child was. <sup>10</sup>When they saw the star, they rejoiced with exceeding great joy. <sup>11</sup>And when they were come into the house, they saw the young child with Mary his mother, and fell down, and worshipped him, and opened their treasures; they presented unto him gifts; gold and frankincense and myrrh.</p></details>
-      <div class="item perf"><div class="num">♪</div><div class="tx"><div class="t">Star Bright</div><div class="who">Choir</div></div></div>
-      <details class="read"><summary><span>Reading · 3 Nephi 1:15, 19–21</span></summary>
-        <p><sup>15</sup>And it came to pass that the words which came unto Nephi were fulfilled, according as they had been spoken; for behold, at the going down of the sun there was no darkness; and the people began to be astonished because there was no darkness when the night came. <sup>19</sup>And it came to pass that there was no darkness in all that night, but it was as light as though it was mid-day. And it came to pass that the sun did rise in the morning again, according to its proper order; and they knew that it was the day that the Lord should be born, because of the sign which had been given. <sup>20</sup>And it had come to pass, yea, all things, every whit, according to the words of the prophets. <sup>21</sup>And it came to pass also that a new star did appear, according to the word.</p></details>
-      <div class="item perf"><div class="num">♪</div><div class="tx"><div class="t">What Child Is This?</div><div class="who">Taylor English, piano</div></div></div>
+        <p><sup>1</sup>Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, there came wise men from the east to Jerusalem, <sup>2</sup>Saying, Where is he that is born King of the Jews? for we have seen his star in the east, and are come to worship him. <sup>9</sup>When they had heard the king, they departed; and, lo, the star, which they saw in the east, went before them, till it came and stood over where the young child was. <sup>10</sup>When they saw the star, they rejoiced with exceeding great joy. <sup>11</sup>And when they were come into the house, they saw the young child with Mary his mother, and fell down, and worshipped him: and when they had opened their treasures, they presented unto him gifts; gold, and frankincense, and myrrh.</p></details>
+      <div class="item perf"><div class="num">♪</div><div class="tx"><div class="t">Star Bright</div><div class="who">Choir</div></div><button class="about" type="button" aria-expanded="false" aria-controls="b12">About</button></div>
+      <div class="blurb" id="b12" hidden>Lorin F. Wheelwright wrote both the words and the music, and it was first published in 1959 in the Church magazine <i>The Instructor</i>, in English and Spanish. It is sung from the viewpoint of the Book of Mormon people watching for the sign of the Savior’s birth that Samuel the Lamanite had foretold: “a new star.”</div>
+      <div class="item perf"><div class="num">♪</div><div class="tx"><div class="t">What Child Is This?</div><div class="who">Taylor English, piano</div></div><button class="about" type="button" aria-expanded="false" aria-controls="b13">About</button></div>
+      <div class="blurb" id="b13" hidden>William Chatterton Dix, an English hymn writer, wrote the poem in 1865. It is sung to “Greensleeves,” an English folk tune known since the 16th century. The first verse asks who the sleeping child is, and the refrain answers: “This, this is Christ the King.”</div>
     </div>
   </div>
 
@@ -204,6 +215,8 @@ footer .mini{display:block;color:var(--gold);letter-spacing:8px;margin-bottom:10
     <div class="card">
       <div class="item"><div class="num">208</div><div class="tx"><div class="t">O Little Town of Bethlehem</div><div class="who">Congregation</div></div><button class="about" type="button" aria-expanded="false" aria-controls="b6">About</button></div>
       <div class="blurb" id="b6" hidden>Phillips Brooks, a Philadelphia pastor, visited Bethlehem in 1865 and was deeply moved by the Christmas Eve service he attended there. Three years later, in 1868, he wrote this poem for the children of his Sunday school, and his church organist, Lewis Redner, composed the tune. Its closing verse reflects on how quietly the Savior comes: “How silently, how silently, the wondrous gift is giv’n! … Where meek souls will receive him, still the dear Christ enters in.”</div>
+      <details class="read"><summary><span>Reading · Revelation 3:20</span></summary>
+        <p><sup>20</sup>Behold, I stand at the door, and knock: if any man hear my voice, and open the door, I will come in to him, and will sup with him, and he with me.</p></details>
       <div class="item"><div class="num">201</div><div class="tx"><div class="t">Joy to the World</div><div class="who">Congregation</div></div><button class="about" type="button" aria-expanded="false" aria-controls="b7">About</button></div>
       <div class="blurb" id="b7" hidden>Isaac Watts wrote the words in 1719, based on Psalm 98. He meant it as a song about Christ's reign as much as his birth, which is why it begins “the Lord is come.” Watts was an English minister who was frail and often unwell, yet he wrote hundreds of hymns. He invites every heart to “prepare Him room.”</div>
     </div>
@@ -217,7 +230,7 @@ footer .mini{display:block;color:var(--gold);letter-spacing:8px;margin-bottom:10
       <details class="read"><summary><span>Reading · D&amp;C 76:22–24</span></summary>
         <p><sup>22</sup>And now, after the many testimonies which have been given of him, this is the testimony, last of all, which we give of him: That he lives! <sup>23</sup>For we saw him, even on the right hand of God; and we heard the voice bearing record that he is the Only Begotten of the Father— <sup>24</sup>That by him, and through him, and of him, the worlds are and were created, and the inhabitants thereof are begotten sons and daughters unto God.</p></details>
       <div class="item"><div class="num">209</div><div class="tx"><div class="t">Hark! The Herald Angels Sing</div><div class="who">Choir &amp; Congregation</div></div><button class="about" type="button" aria-expanded="false" aria-controls="b8">About</button></div>
-      <div class="blurb" id="b8" hidden>Charles Wesley wrote the words in 1739, a year after a spiritual turning point that came while he was ill and discouraged. His first line was “Hark, how all the welkin rings”; George Whitefield changed it to “Hark! the herald angels sing” in 1753. The hymn closes with the glad news that Christ was “born to raise the sons of earth, born to give them second birth.”</div>
+      <div class="blurb" id="b8" hidden>Charles Wesley wrote the words in 1739, a year after the great spiritual turning point of his life. His first line was “Hark, how all the welkin rings”; George Whitefield changed it to “Hark! the herald angels sing” in the 1750s. The hymn closes with the glad news that Christ was “born to raise the sons of earth, born to give them second birth.”</div>
     </div>
   </div>
 
@@ -229,7 +242,28 @@ footer .mini{display:block;color:var(--gold);letter-spacing:8px;margin-bottom:10
   </footer>
 </div>
 <script>
-document.addEventListener('click',function(e){var b=e.target.closest('.about');if(!b)return;var p=document.getElementById(b.getAttribute('aria-controls')),o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);p.hidden=o});
+(function(){
+var rm=matchMedia('(prefers-reduced-motion: reduce)'),D=400,E='cubic-bezier(.4,0,.2,1)';
+document.querySelectorAll('.blurb').forEach(function(b){b.innerHTML='<div class="bi"><div class="bp">'+b.innerHTML+'</div></div>';b.hidden=false});
+document.addEventListener('click',function(e){var b=e.target.closest('.about');if(!b)return;
+  var p=document.getElementById(b.getAttribute('aria-controls')),o=b.getAttribute('aria-expanded')==='true';
+  b.setAttribute('aria-expanded',!o);p.classList.toggle('open',!o)});
+function slide(d,from,to,done){
+  if(rm.matches||!d.animate){done();return}
+  d.style.overflow='hidden';
+  var a=d.animate([{height:from+'px'},{height:to+'px'}],{duration:D,easing:E});d._a=a;
+  a.onfinish=function(){if(d._a===a){d._a=null;d.style.overflow='';done()}}}
+document.addEventListener('click',function(e){var s=e.target.closest('details.read>summary');if(!s)return;
+  e.preventDefault();var d=s.parentNode,p=d.querySelector('p');
+  var start=d.offsetHeight;
+  if(d._a){d._a.cancel();d._a=null;d.style.overflow=''}
+  if(!d.open||d.classList.contains('shut')){
+    d.classList.remove('shut');d.open=true;slide(d,start,d.offsetHeight,function(){})}
+  else{
+    var end=start-p.offsetHeight;d.classList.add('shut');
+    slide(d,start,end,function(){d.open=false;d.classList.remove('shut')})}
+});
+})();
 (function(){var el=document.getElementById('snow'),h='';
 var m=innerWidth<600,n=m?36:80;
 for(var i=0;i<n;i++){var r=Math.random,sz=m?5+r()*7:7+r()*11;
