@@ -50,9 +50,9 @@ header .sub{position:relative;font-family:var(--serif);font-style:italic;font-si
 header .when{position:relative;display:inline-block;font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:#e4dbbf;
   padding:8px 18px;border:1px solid rgba(232,195,106,.45);border-radius:999px}
 header .where{position:relative;font-size:14px;line-height:1.45;color:#e4dbbf;margin-top:14px}
-.snow{position:absolute;inset:0;pointer-events:none}
+.snow{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:linear-gradient(#000 50%,transparent 94%);mask-image:linear-gradient(#000 50%,transparent 94%)}
 .snow span{position:absolute;top:-16px;color:#fff;left:var(--x);font-size:var(--s);opacity:var(--o);animation:fall var(--d) linear var(--delay) infinite}
-@keyframes fall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(var(--sway),190px) rotate(100deg)}100%{transform:translate(0,420px) rotate(200deg)}}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(var(--sway),calc(var(--fall,420px)/2)) rotate(100deg)}100%{transform:translate(0,var(--fall,420px)) rotate(200deg)}}
 
 /* ---------- Layout ---------- */
 .wrap{max-width:580px;margin:0 auto;padding:6px 16px 56px}
@@ -135,7 +135,7 @@ footer .mini{display:block;color:var(--gold);letter-spacing:8px;margin-bottom:10
   <h1>Christmas Program</h1>
   <div class="sub">Unto us a child is born</div>
   <div class="when">Sunday, December 20 · 10:30 AM</div>
-  <div class="where">155 W 1600 S<br>Orem, UT 84058<br>United States</div>
+  <div class="where">155 W 1600 S, Orem, UT 84058</div>
 </header>
 
 <div class="wrap">
@@ -198,6 +198,8 @@ footer .mini{display:block;color:var(--gold);letter-spacing:8px;margin-bottom:10
   <div class="sec">
     <div class="sec-head"><svg class="pip" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><h2>Peace and Joy</h2></div>
     <div class="card">
+      <details class="read"><summary><span>Reading · Luke 2:15–20</span></summary>
+        <p><sup>15</sup>And it came to pass, as the angels were gone away from them into heaven, the shepherds said one to another, Let us now go even unto Bethlehem, and see this thing which is come to pass, which the Lord hath made known unto us. <sup>16</sup>And they came with haste, and found Mary, and Joseph, and the babe lying in a manger. <sup>17</sup>And when they had seen it, they made known abroad the saying which was told them concerning this child. <sup>18</sup>And all they that heard it wondered at those things which were told them by the shepherds. <sup>19</sup>But Mary kept all these things, and pondered them in her heart. <sup>20</sup>And the shepherds returned, glorifying and praising God for all the things that they had heard and seen, as it was told unto them.</p></details>
       <div class="item"><div class="num">214</div><div class="tx"><div class="t">I Heard the Bells on Christmas Day</div><div class="who">Congregation</div></div><button class="about" type="button" aria-expanded="false" aria-controls="b6">About</button></div>
       <div class="blurb" id="b6" hidden>Henry Wadsworth Longfellow wrote this poem, “Christmas Bells,” on Christmas Day 1863, in the middle of the Civil War. He had lost his wife two years earlier, and now his son had been gravely wounded in the fighting. The poem begins in despair: “There is no peace on earth, I said.” It ends in hope: “God is not dead, nor doth He sleep.” Even in a sorrowful season, he found that the promise of peace still stood.</div>
       <div class="item"><div class="num">201</div><div class="tx"><div class="t">Joy to the World</div><div class="who">Congregation</div></div><button class="about" type="button" aria-expanded="false" aria-controls="b7">About</button></div>
@@ -210,6 +212,8 @@ footer .mini{display:block;color:var(--gold);letter-spacing:8px;margin-bottom:10
   <div class="sec">
     <div class="closing-label">Closing Hymn</div>
     <div class="card">
+      <details class="read"><summary><span>Reading · 3 Nephi 1:15, 19–21</span></summary>
+        <p><sup>15</sup>And it came to pass that the words which came unto Nephi were fulfilled, according as they had been spoken; for behold, at the going down of the sun there was no darkness; and the people began to be astonished because there was no darkness when the night came. <sup>19</sup>And it came to pass that there was no darkness in all that night, but it was as light as though it was mid-day. And it came to pass that the sun did rise in the morning again, according to its proper order; and they knew that it was the day that the Lord should be born, because of the sign which had been given. <sup>20</sup>And it had come to pass, yea, all things, every whit, according to the words of the prophets. <sup>21</sup>And it came to pass also that a new star did appear, according to the word.</p></details>
       <div class="item"><div class="num">209</div><div class="tx"><div class="t">Hark! The Herald Angels Sing</div><div class="who">Choir &amp; Congregation</div></div><button class="about" type="button" aria-expanded="false" aria-controls="b8">About</button></div>
       <div class="blurb" id="b8" hidden>Charles Wesley wrote the words in 1739, a year after a spiritual turning point that came while he was ill and discouraged. His first line was “Hark, how all the welkin rings”; George Whitefield changed it to “Hark! the herald angels sing” in 1753. The hymn closes with the glad news that Christ was “born to raise the sons of earth, born to give them second birth.”</div>
     </div>
@@ -228,7 +232,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('.about');i
 var m=innerWidth<600,n=m?36:80;
 for(var i=0;i<n;i++){var r=Math.random,sz=m?5+r()*7:7+r()*11;
 h+='<span style="--x:'+(r()*100).toFixed(1)+'%;--s:'+sz.toFixed(1)+'px;--o:'+(0.3+sz/18*0.5).toFixed(2)+';--d:'+(7+r()*9).toFixed(1)+'s;--delay:-'+(r()*16).toFixed(1)+'s;--sway:'+((r()-.5)*40).toFixed(0)+'px">\u2744</span>'}
-el.innerHTML=h})();
+el.innerHTML=h;el.style.setProperty('--fall',el.offsetHeight+'px')})();
 function setReads(o){document.querySelectorAll('details.read').forEach(function(d){if(o){d.dataset.was=d.open;d.open=true}else if(d.dataset.was!==undefined){d.open=d.dataset.was==='true'}})}
 addEventListener('beforeprint',function(){setReads(true)});addEventListener('afterprint',function(){setReads(false)});
 </script>
