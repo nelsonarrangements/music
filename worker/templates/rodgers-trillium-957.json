@@ -1,0 +1,394 @@
+{
+  "templateId": "rodgers-trillium-957",
+  "manufacturer": "Rodgers",
+  "model": "Trillium 957",
+  "manualCount": 3,
+  "hasAlternateVoices": true,
+  "stops": [
+    {
+      "division": "Great",
+      "name": "Violone",
+      "pipeLength": "16'"
+    },
+    {
+      "division": "Great",
+      "name": "Principal",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Great",
+      "name": "Rohrflöte",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Great",
+      "name": "Gemshorn",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Great",
+      "name": "Octave",
+      "pipeLength": "4'"
+    },
+    {
+      "division": "Great",
+      "name": "Spitzflöte",
+      "pipeLength": "4'"
+    },
+    {
+      "division": "Great",
+      "name": "Super Octave",
+      "pipeLength": "2'"
+    },
+    {
+      "division": "Great",
+      "name": "Fourniture",
+      "pipeLength": "IV"
+    },
+    {
+      "division": "Great",
+      "name": "Trompete",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Great",
+      "name": "Chimes",
+      "pipeLength": ""
+    },
+    {
+      "division": "Great",
+      "name": "Zimbelstern",
+      "pipeLength": ""
+    },
+    {
+      "division": "Great",
+      "name": "Tremulant",
+      "pipeLength": ""
+    },
+    {
+      "division": "Great",
+      "name": "Swell to Great",
+      "pipeLength": "16'"
+    },
+    {
+      "division": "Great",
+      "name": "Swell to Great",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Great",
+      "name": "Swell to Great",
+      "pipeLength": "4'"
+    },
+    {
+      "division": "Great",
+      "name": "Choir to Great",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Swell",
+      "name": "Bourdon Doux",
+      "pipeLength": "16'"
+    },
+    {
+      "division": "Swell",
+      "name": "Geigen Principal",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Swell",
+      "name": "Bourdon",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Swell",
+      "name": "Viole Celeste II",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Swell",
+      "name": "Flûte Celeste II",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Swell",
+      "name": "Prestant",
+      "pipeLength": "4'"
+    },
+    {
+      "division": "Swell",
+      "name": "Flauto Traverso",
+      "pipeLength": "4'"
+    },
+    {
+      "division": "Swell",
+      "name": "Nazard",
+      "pipeLength": "2 2/3'"
+    },
+    {
+      "division": "Swell",
+      "name": "Flûte à Bec",
+      "pipeLength": "2'"
+    },
+    {
+      "division": "Swell",
+      "name": "Tierce",
+      "pipeLength": "1 3/5'"
+    },
+    {
+      "division": "Swell",
+      "name": "Plein Jeu",
+      "pipeLength": "IV"
+    },
+    {
+      "division": "Swell",
+      "name": "Basson",
+      "pipeLength": "16'"
+    },
+    {
+      "division": "Swell",
+      "name": "Trompette",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Swell",
+      "name": "Hautbois",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Swell",
+      "name": "Voix Humaine",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Swell",
+      "name": "Clairon",
+      "pipeLength": "4'"
+    },
+    {
+      "division": "Swell",
+      "name": "Tremulant",
+      "pipeLength": ""
+    },
+    {
+      "division": "Swell",
+      "name": "Swell Unison Off",
+      "pipeLength": ""
+    },
+    {
+      "division": "Swell",
+      "name": "Swell",
+      "pipeLength": "16'"
+    },
+    {
+      "division": "Swell",
+      "name": "Swell",
+      "pipeLength": "4'"
+    },
+    {
+      "division": "Choir",
+      "name": "Spitz Geigen",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Choir",
+      "name": "Holzgedackt",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Choir",
+      "name": "Erzähler Celeste II",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Choir",
+      "name": "Prinzipal",
+      "pipeLength": "4'"
+    },
+    {
+      "division": "Choir",
+      "name": "Koppelflöte",
+      "pipeLength": "4'"
+    },
+    {
+      "division": "Choir",
+      "name": "Oktav",
+      "pipeLength": "2'"
+    },
+    {
+      "division": "Choir",
+      "name": "Larigot",
+      "pipeLength": "1 1/3'"
+    },
+    {
+      "division": "Choir",
+      "name": "Mixtur",
+      "pipeLength": "IV"
+    },
+    {
+      "division": "Choir",
+      "name": "Cromorne",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Choir",
+      "name": "Festival Trumpet",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Choir",
+      "name": "Tremulant",
+      "pipeLength": ""
+    },
+    {
+      "division": "Choir",
+      "name": "Choir Unison Off",
+      "pipeLength": ""
+    },
+    {
+      "division": "Choir",
+      "name": "Swell to Choir",
+      "pipeLength": "16'"
+    },
+    {
+      "division": "Choir",
+      "name": "Swell to Choir",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Choir",
+      "name": "Swell to Choir",
+      "pipeLength": "4'"
+    },
+    {
+      "division": "Solo",
+      "name": "Violoncello Celeste II",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Solo",
+      "name": "Harmonic Flute",
+      "pipeLength": "4'"
+    },
+    {
+      "division": "Solo",
+      "name": "French Horn",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Solo",
+      "name": "English Horn",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Solo",
+      "name": "Tremulant",
+      "pipeLength": ""
+    },
+    {
+      "division": "Solo",
+      "name": "Solo on II",
+      "pipeLength": ""
+    },
+    {
+      "division": "Solo",
+      "name": "Solo on I",
+      "pipeLength": ""
+    },
+    {
+      "division": "Solo",
+      "name": "Solo on Pedal",
+      "pipeLength": ""
+    },
+    {
+      "division": "Pedal",
+      "name": "Contre Bourdon",
+      "pipeLength": "32'"
+    },
+    {
+      "division": "Pedal",
+      "name": "Principal",
+      "pipeLength": "16'"
+    },
+    {
+      "division": "Pedal",
+      "name": "Subbass",
+      "pipeLength": "16'"
+    },
+    {
+      "division": "Pedal",
+      "name": "Violone",
+      "pipeLength": "16'"
+    },
+    {
+      "division": "Pedal",
+      "name": "Bourdon Doux (Sw)",
+      "pipeLength": "16'"
+    },
+    {
+      "division": "Pedal",
+      "name": "Octave",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Pedal",
+      "name": "Gedackt",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Pedal",
+      "name": "Choralbass",
+      "pipeLength": "4'"
+    },
+    {
+      "division": "Pedal",
+      "name": "Mixture",
+      "pipeLength": "IV"
+    },
+    {
+      "division": "Pedal",
+      "name": "Contre Bombarde",
+      "pipeLength": "32'"
+    },
+    {
+      "division": "Pedal",
+      "name": "Bombarde",
+      "pipeLength": "16'"
+    },
+    {
+      "division": "Pedal",
+      "name": "Basson (Sw)",
+      "pipeLength": "16'"
+    },
+    {
+      "division": "Pedal",
+      "name": "Trompette",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Pedal",
+      "name": "Rohrschalmei",
+      "pipeLength": "4'"
+    },
+    {
+      "division": "Pedal",
+      "name": "Great to Pedal",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Pedal",
+      "name": "Swell to Pedal",
+      "pipeLength": "8'"
+    },
+    {
+      "division": "Pedal",
+      "name": "Swell to Pedal",
+      "pipeLength": "4'"
+    },
+    {
+      "division": "Pedal",
+      "name": "Choir to Pedal",
+      "pipeLength": "8'"
+    }
+  ]
+}

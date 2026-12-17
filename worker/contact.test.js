@@ -92,3 +92,40 @@ test('missing token, bad email, and wrong schema are still rejected', async () =
   assert.equal((await submit(capture({ submitter: { email: 'nope' } }))).response.status, 400);
   assert.equal((await submit(capture({ schemaVersion: 2 }))).response.status, 400);
 });
+
+// ---- /organ-template: single-use codes -------------------------------------------------------
+
+function fakeKV(initial = {}) {
+  const store = new Map(Object.entries(initial).map(([k, v]) => [k, JSON.stringify(v)]));
+  return {
+    async get(key) { return store.has(key) ? JSON.parse(store.get(key)) : null; },
+    async put(key, value) { store.set(key, value); },
+  };
+}
+
+async function redeem(code, kv, token = TOKEN) {
+  const request = new Request('https://example.test/organ-template', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-PistonLink-Token': token },
+    body: JSON.stringify({ code }),
+  });
+  return worker.fetch(request, { PISTONLINK_CAPTURE_TOKEN: TOKEN, ORGAN_TEMPLATES: kv });
+}
+
+const TEMPLATE = { templateId: 't', manufacturer: 'Rodgers', model: 'Test', manualCount: 3, stops: [] };
+
+test('template code returns the template once, then is refused', async () => {
+  const kv = fakeKV({ 'code:ABCD1234EFGH': { template: TEMPLATE, redeemedAt: null } });
+  const first = await redeem('abcd-1234-efgh', kv);
+  assert.equal(first.status, 200);
+  assert.equal((await first.json()).templateId, 't');
+  const second = await redeem('ABCD1234EFGH', kv);
+  assert.equal(second.status, 410);
+});
+
+test('unknown or short template codes are 404, wrong token is 401', async () => {
+  const kv = fakeKV();
+  assert.equal((await redeem('ZZZZZZZZZZZZ', kv)).status, 404);
+  assert.equal((await redeem('abc', kv)).status, 404);
+  assert.equal((await redeem('ZZZZZZZZZZZZ', kv, 'wrong')).status, 401);
+});

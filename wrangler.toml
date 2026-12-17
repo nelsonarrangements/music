@@ -10,3 +10,8 @@ namespace_id = "1001"
   [ratelimits.simple]
   limit = 3
   period = 60
+
+# Single-use organ template codes (see handleOrganTemplate in worker/contact.js).
+[[kv_namespaces]]
+binding = "ORGAN_TEMPLATES"
+id = "d0e1e6db8c3d47d4bad7b76f2b80e9e0"

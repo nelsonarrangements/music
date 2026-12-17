@@ -30,6 +30,11 @@ export default {
       return handleOrganCapture(request, env);
     }
 
+    // Single-use template codes that prefill the Catalog wizard (see handleOrganTemplate).
+    if (new URL(request.url).pathname === '/organ-template') {
+      return handleOrganTemplate(request, env);
+    }
+
     // In-app feedback (bug reports, suggestions, optional screenshot) from the PistonLink apps.
     if (new URL(request.url).pathname === '/feedback') {
       return handleFeedback(request, env);
@@ -295,6 +300,64 @@ async function handleOrganCapture(request, env) {
 }
 
 // Best-effort thank-you to the submitter; a failure here never fails the capture itself.
+// ---------------------------------------------------------------------------
+// PistonLink organ templates
+//
+// A template is a prefilled Catalog session (maker, model, stop list, no MIDI) for an organ
+// whose stops come from the maker's own spec sheet. The app POSTs {code}; the Worker returns
+// the template once and marks the code redeemed. Same shared token and per-IP limiter as
+// organ-capture, which also makes guessing codes impractical.
+//
+// KV namespace ORGAN_TEMPLATES (wrangler.toml), one key per code:
+//   code:<CODE>  ->  { "template": {...}, "redeemedAt": null }
+// Reset a burned code by putting the same record back with redeemedAt null.
+// ---------------------------------------------------------------------------
+
+function normalizeTemplateCode(value) {
+  return typeof value === 'string' ? value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 32) : '';
+}
+
+async function handleOrganTemplate(request, env) {
+  if (request.method !== 'POST') {
+    return json({ error: 'Method not allowed' }, 405, {});
+  }
+  if (!env.PISTONLINK_CAPTURE_TOKEN || request.headers.get('X-PistonLink-Token') !== env.PISTONLINK_CAPTURE_TOKEN) {
+    return json({ error: 'Not authorized.' }, 401, {});
+  }
+  if (env.CAPTURE_LIMITER) {
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    const { success } = await env.CAPTURE_LIMITER.limit({ key: ip });
+    if (!success) {
+      return json({ error: 'Too many tries — please wait a minute and try again.' }, 429, {});
+    }
+  }
+  if (!env.ORGAN_TEMPLATES) {
+    return json({ error: 'Templates are not available right now.' }, 503, {});
+  }
+
+  let body;
+  try {
+    body = JSON.parse(await request.text());
+  } catch {
+    return json({ error: 'Invalid request.' }, 400, {});
+  }
+  const code = normalizeTemplateCode(body?.code);
+  if (code.length < 8) {
+    return json({ error: "That code isn't valid." }, 404, {});
+  }
+
+  const key = `code:${code}`;
+  const record = await env.ORGAN_TEMPLATES.get(key, 'json');
+  if (!record || !record.template) {
+    return json({ error: "That code isn't valid." }, 404, {});
+  }
+  if (record.redeemedAt) {
+    return json({ error: 'That code has already been used.' }, 410, {});
+  }
+  await env.ORGAN_TEMPLATES.put(key, JSON.stringify({ ...record, redeemedAt: new Date().toISOString() }));
+  return json(record.template, 200, {});
+}
+
 async function sendCaptureThanks(env, email, title) {
   const organ = title.replace(/[\u0000-\u001f\u007f]/g, ' ').trim();
   const text = [
