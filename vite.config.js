@@ -32,23 +32,9 @@ function htmlPartialsPlugin() {
   }
 }
 
-// Dev only: Vite's SPA fallback would serve the home page for /christmas2026/,
-// so point it at the static page in public/ (production serves it as-is).
-function unlistedPagesDevPlugin() {
-  return {
-    name: 'unlisted-pages-dev',
-    configureServer(server) {
-      server.middlewares.use((req, _res, next) => {
-        if (/^\/christmas2026\/?(\?.*)?$/.test(req.url)) req.url = '/christmas2026/index.html'
-        next()
-      })
-    }
-  }
-}
-
 export default defineConfig({
   base: '/',
-  plugins: [unlistedPagesDevPlugin(), htmlPartialsPlugin()],
+  plugins: [htmlPartialsPlugin()],
   build: {
     outDir: 'dist',
     rollupOptions: {
